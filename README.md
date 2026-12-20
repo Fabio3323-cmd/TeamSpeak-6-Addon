@@ -1,6 +1,6 @@
 # TeamSpeak 6
 
-[Laby Client](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.0.0 · Fabio3323
+[Laby Client](https://dev.labymod.net/pages/addon/) · Version 1.0.0 · by Fabio3323
 
 See who is speaking in your TeamSpeak channel while playing Minecraft. The widget shows a green speaker ring, individual microphone, sound, local mute, away and recording indicators, plus optional channel and member counts.
 
@@ -12,10 +12,10 @@ See who is speaking in your TeamSpeak channel while playing Minecraft. The widge
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. The default local port is `5899`.
 2. Install the release JAR in the Laby Client addons folder. Keep only one copy of this addon in the folder. Earlier test versions share the same widget ID and settings. Restart the client.
-3. Accept the **TeamSpeak 6** pairing request identifying the Laby Client addon by Fabio3323.
+3. In TeamSpeak, check that the **TeamSpeak 6** pairing request mentions the Laby Client HUD addon, then accept it.
 4. Join a voice channel. Add **TeamSpeak 6** in the Laby Client widget editor and drag it into position.
 
-On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The overlay uses the local desktop client and needs no server plugin. An independent community project by Fabio3323, unaffiliated with TeamSpeak.
+On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The overlay uses the local desktop client and needs no server plugin.
 
 ## Choose a layout
 
@@ -47,3 +47,5 @@ The addon uses the version-independent Laby API. The Minecraft compatibility mar
 ## Distribution
 
 [Privacy and permissions](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Store listing](store/Listing.md) · [Release checklist](store/Einreichung.md)
+
+This independent community addon is unaffiliated with TeamSpeak.
