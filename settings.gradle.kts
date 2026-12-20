@@ -1,4 +1,4 @@
-rootProject.name = "TS6-Voice-Overlay"
+rootProject.name = "TeamSpeak-6"
 
 pluginManagement {
     repositories {

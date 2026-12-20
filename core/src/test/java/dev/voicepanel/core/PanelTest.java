@@ -44,21 +44,23 @@ class PanelTest {
     Roster r = connected();
     r.event("talkStatusChanged", json("{'connectionId':1,'clientId':2,'status':1}"));
     List<Person> members = r.snapshot().people();
-    var result = PanelFilter.select(members, false, true, true, true, 8);
+    var result = PanelFilter.select(members, false, true, true, false, true, 8);
     assertEquals(2, result.rows().size());
     assertTrue(result.rows().getFirst().away());
   }
 
   @Test
   void awayFilterAndHiddenSelf() {
-    var result = PanelFilter.select(connected().snapshot().people(), false, false, true, false, 8);
+    var result =
+        PanelFilter.select(connected().snapshot().people(), false, false, true, false, false, 8);
     assertEquals(1, result.rows().size());
     assertEquals("Thi", result.rows().getFirst().name());
   }
 
   @Test
   void speakersGetPriorityAtLimit() {
-    var result = PanelFilter.select(connected().snapshot().people(), true, false, false, false, 1);
+    var result =
+        PanelFilter.select(connected().snapshot().people(), true, false, false, false, false, 1);
     assertEquals("Thi", result.rows().getFirst().name());
     assertEquals(2, result.more());
   }
@@ -67,16 +69,43 @@ class PanelTest {
   void speakerOrderLeavesSourceUntouched() {
     var people = connected().snapshot().people();
     assertEquals(
-        "Thi", PanelFilter.select(people, true, false, false, true, 8).rows().getFirst().name());
+        "Thi",
+        PanelFilter.select(people, true, false, false, false, true, 8).rows().getFirst().name());
     assertEquals("Alex", people.getFirst().name());
-    assertTrue(PanelFilter.select(people, true, false, false, false, 8).rows().getFirst().self());
+    assertTrue(
+        PanelFilter.select(people, true, false, false, false, false, 8).rows().getFirst().self());
   }
 
   @Test
   void corruptLimitCannotCrash() {
     var p = connected().snapshot().people();
-    assertEquals(1, PanelFilter.select(p, true, false, false, false, -1).rows().size());
-    assertEquals(3, PanelFilter.select(p, true, false, false, false, 999).rows().size());
+    assertEquals(1, PanelFilter.select(p, true, false, false, false, false, -1).rows().size());
+    assertEquals(3, PanelFilter.select(p, true, false, false, false, false, 999).rows().size());
+  }
+
+  @Test
+  void mutedFilterHandlesMicrophoneAudioAndLocalMute() {
+    for (String flag : List.of("inputMuted", "outputMuted", "outputOnlyMuted", "isMuted")) {
+      Roster r = connected();
+      r.event("clientPropertiesUpdated", json("{'clientId':2,'properties':{'" + flag + "':true}}"));
+      var people = r.snapshot().people();
+      assertEquals(
+          3, PanelFilter.select(people, true, false, false, false, false, 8).rows().size());
+      var result = PanelFilter.select(people, true, false, false, true, false, 8);
+      assertEquals(2, result.rows().size());
+      assertEquals(0, result.more());
+      assertFalse(PanelFilter.include(people.get(1), true, false, false, true));
+      r.event("talkStatusChanged", json("{'clientId':2,'status':1}"));
+      assertTrue(PanelFilter.include(r.snapshot().people().get(1), true, true, true, true));
+    }
+  }
+
+  @Test
+  void clearingCustomNamesClearsAllPreviousMappings() {
+    var g = new Groups();
+    assertEquals("", g.badge(List.of("9", "10", "11"), "", false, true));
+    assertEquals("Guide", g.badge(List.of("44"), "44=Guide", false, true));
+    assertEquals("", g.badge(List.of("44"), "", false, true));
   }
 
   @Test
@@ -106,15 +135,20 @@ class PanelTest {
     Roster r = connected();
     assertTrue(r.event("activeConnectionChanged", json("{'activeConnectionId':2}")));
     assertEquals(Roster.Channel.EMPTY, r.snapshot());
-    r.event("connectStatusChanged",
-        json("{'connectionId':2,'status':4,'info':{'clientId':1,'clientInfos':[{'id':1,'channelId':8,'properties':{'nickname':'New'}}]}}"));
+    r.event(
+        "connectStatusChanged",
+        json(
+            "{'connectionId':2,'status':4,'info':{'clientId':1,'clientInfos':[{'id':1,'channelId':8,'properties':{'nickname':'New'}}]}}"));
     assertEquals("New", r.snapshot().people().getFirst().name());
   }
 
   @Test
   void incompleteAuthCannotExposeUnselectedServer() {
     Roster r = connected();
-    r.event("auth", json("{'activeConnectionId':2,'connections':[{'id':1,'clientId':1,'clientInfos':[{'id':1,'channelId':2}]}]}"));
+    r.event(
+        "auth",
+        json(
+            "{'activeConnectionId':2,'connections':[{'id':1,'clientId':1,'clientInfos':[{'id':1,'channelId':2}]}]}"));
     assertEquals(Roster.Channel.EMPTY, r.snapshot());
     r.event("currentConnectionChanged", json("{'currentConnectionId':1}"));
     assertEquals(1, r.snapshot().people().size());

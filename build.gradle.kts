@@ -24,9 +24,9 @@ labyMod {
 
     addonInfo {
         namespace = "tsvoice"
-        displayName = "TS6 Voice Overlay"
+        displayName = "TeamSpeak 6"
         author = "Fabio3323"
-        description = "See who is speaking in your TeamSpeak 6 channel, with live mute and away icons in a customizable HUD."
+        description = "Independent Laby Client widget by Fabio3323. See who is talking in your TeamSpeak 6 channel, with ranks, mute and away icons."
         minecraftVersion = "*"
         version = rootProject.version.toString()
     }

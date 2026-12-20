@@ -70,6 +70,16 @@ class DirectoryTest {
   void olderCachesWithNoVisibilityInformationCannotShowPermissionNames() {
     var t = GroupDirectory.parse(json("{'data':[{'id':7,'name':'Channel Join'}]}"), 100, false);
     assertTrue(t.labels().isEmpty());
+    assertFalse(t.current(101));
+  }
+
+  @Test
+  void validEmptyListsDifferFromMissingLists() {
+    var d = GroupDirectory.EMPTY.update(json("{'type':0,'data':[]}"), 100);
+    assertFalse(d.received(150));
+    d = d.update(json("{'type':1,'data':[]}"), 130);
+    assertTrue(d.received(150));
+    assertEquals(0, d.count(true, 150));
   }
 
   @Test

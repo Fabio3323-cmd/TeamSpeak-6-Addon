@@ -2,7 +2,7 @@
   "tsvoice": {
     "hudWidget": {
       "tsvoice": {
-        "name": "TS6 Voice Overlay",
+        "name": "TeamSpeak 6",
         "description": "See who is speaking in your TeamSpeak 6 channel."
       }
     },
@@ -15,10 +15,16 @@
           "name": "Members"
         },
         "privacy": {
-          "name": "Privacy and ranks"
+          "name": "Privacy"
         },
         "connection": {
           "name": "Connection"
+        },
+        "ranks": {
+          "name": "Ranks"
+        },
+        "advanced": {
+          "name": "Advanced rank settings"
         }
       },
       "enabled": {
@@ -80,15 +86,11 @@
       },
       "showGroups": {
         "name": "Show ranks",
-        "description": "Use group lists from TeamSpeak. If names are missing, reconnect to the TS server with the addon running."
+        "description": "Show visible ranks automatically. If TeamSpeak connected before the game started, rejoin the server once."
       },
       "rememberGroups": {
         "name": "Remember ranks locally",
-        "description": "Reuse API group names and IDs per server for up to 7 days. No player names. Switch off to stop using this cache."
-      },
-      "rankSource": {
-        "name": "Show rank diagnostics",
-        "description": "API and Cache count visible rank names on this server. E counts group events across all servers since connecting. Win indicates a match in the TS window."
+        "description": "Keep group data for each server for up to seven days so ranks are available next time you start the game. No player names."
       },
       "autoGroups": {
         "name": "Read missing ranks from the TS window (Windows)",
@@ -96,19 +98,23 @@
       },
       "groupMap": {
         "name": "Optional group labels",
-        "description": "Fallback for missing labels. Example 7=Admin,12=Support."
+        "description": "Only used if group lists are missing. Empty by default. Use ID=Name and separate entries with commas."
       },
       "homeOnly": {
         "name": "Limit fallback labels to first server",
         "description": "Apply custom labels only on the first active server of this Remote Apps connection."
       },
       "showIds": {
-        "name": "Group IDs instead of ranks",
-        "description": "Useful when setting up custom labels."
+        "name": "Show group IDs in the widget editor",
+        "description": "See server group IDs in the editor when setting up custom labels. The in-game widget still shows rank names."
       },
       "port": {
         "name": "Remote Apps port",
         "description": "Default 5899. Enter 1024 to 65535. Toggle the addon off and on to reconnect after changing the port."
+      },
+      "hideMuted": {
+        "name": "Hide muted members",
+        "description": "Hide people with a muted mic, disabled sound or a local mute. Active speakers stay visible."
       }
     },
     "hud": {
@@ -119,12 +125,12 @@
       "preview": "Preview",
       "silent": "No one speaking",
       "empty": "No visible members",
-      "rank": "Open the TS channel to read ranks",
+      "rank": "Rejoin the TS server for ranks",
       "more": "+ %s more",
       "count": "%s in channel",
       "alias": "Member %s",
       "self": "Me",
-      "pairing": "Shows channel members and voice status in the Laby Client HUD.",
+      "pairing": "Independent Laby Client HUD addon by Fabio3323. Shows your voice channel, ranks and speaking status.",
       "invalid": "Invalid Remote Apps port"
     }
   }

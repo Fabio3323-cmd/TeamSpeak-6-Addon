@@ -34,6 +34,11 @@ record GroupDirectory(Table server, Table channel) {
     return withCache(EMPTY);
   }
 
+  boolean received(long now) {
+    // An empty, current list can legitimately mean that all names are hidden.
+    return server.current(now) && channel.current(now);
+  }
+
   // The client's groupInfo handler replaces one whole list, including deletions.
   GroupDirectory update(JsonObject p, long now) {
     String kind = str(p, "type");
@@ -61,6 +66,7 @@ record GroupDirectory(Table server, Table channel) {
       // TS6 only renders modes 1 (prefix) and 2 (suffix). Group membership
       // alone includes icon-only roles and permissions such as Channel Join.
       String mode = str(row, "nameMode");
+      if (!live && mode.isEmpty()) return Table.EMPTY;
       if (!"1".equals(mode) && !"2".equals(mode)) continue;
       String name = label(str(row, "name"));
       if (name.isBlank()) continue;

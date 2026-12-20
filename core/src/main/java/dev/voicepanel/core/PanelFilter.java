@@ -9,9 +9,13 @@ final class PanelFilter {
   private static final Comparator<Person> BY_VOICE =
       Comparator.comparing(Person::talking).reversed();
 
-  static boolean include(Person p, boolean self, boolean speaking, boolean hideAway) {
+  static boolean include(
+      Person p, boolean self, boolean speaking, boolean hideAway, boolean hideMuted) {
     if (p.self() && !self) return false;
-    return p.talking() || (!speaking && (!hideAway || !p.away()));
+    return p.talking()
+        || (!speaking
+            && (!hideAway || !p.away())
+            && (!hideMuted || !(p.mic() || p.sound() || p.localMute())));
   }
 
   record Result(List<Person> rows, int more) {}
@@ -21,11 +25,12 @@ final class PanelFilter {
       boolean self,
       boolean speaking,
       boolean hideAway,
+      boolean hideMuted,
       boolean speakersFirst,
       int limit) {
     int max = Math.clamp(limit, 1, 20);
     ArrayList<Person> rows = new ArrayList<>(members.size());
-    for (Person p : members) if (include(p, self, speaking, hideAway)) rows.add(p);
+    for (Person p : members) if (include(p, self, speaking, hideAway, hideMuted)) rows.add(p);
     int more = Math.max(0, rows.size() - max);
     if (speakersFirst || more > 0) rows.sort(BY_VOICE);
     if (more > 0) rows.subList(max, rows.size()).clear();

@@ -24,11 +24,7 @@ final class Remote {
     INVALID
   }
 
-  record View(Status status, Channel channel, int groupEvents) {
-    View(Status status, Channel channel) {
-      this(status, channel, 0);
-    }
-  }
+  record View(Status status, Channel channel) {}
 
   static final View OFF = new View(Status.OFFLINE, Channel.EMPTY);
   private final Path keyFile;
@@ -58,7 +54,7 @@ final class Remote {
 
   synchronized void start() {
     if (worker != null) return;
-    worker = Thread.ofPlatform().daemon().name("TS6 Voice Overlay").unstarted(this::run);
+    worker = Thread.ofPlatform().daemon().name("TeamSpeak 6 HUD").unstarted(this::run);
     worker.start();
   }
 
@@ -120,7 +116,7 @@ final class Remote {
     JsonObject auth = new JsonObject(), payload = new JsonObject(), content = new JsonObject();
     auth.addProperty("type", "auth");
     payload.addProperty("identifier", "dev.voicepanel.tsvoice");
-    payload.addProperty("name", "TS6 Voice Overlay");
+    payload.addProperty("name", "TeamSpeak 6");
     payload.addProperty("version", "1.0.0");
     payload.addProperty("description", description);
     content.addProperty("apiKey", key);
@@ -206,7 +202,6 @@ final class Remote {
           Roster roster = new Roster();
           ArrayDeque<Update> recent = new ArrayDeque<>();
           boolean accepted = false;
-          int groupEvents = 0;
           int retries = 0;
           long refresh = 0, lastPing = System.nanoTime(), sent = lastPing;
           while (running()) {
@@ -214,7 +209,7 @@ final class Remote {
             long now = System.nanoTime();
             if (!running() || (inbox.closed && msg == null)) break;
             if (roster.useCache(remember ? cache : null) && accepted)
-              publish(new View(Status.ONLINE, roster.snapshot(), groupEvents));
+              publish(new View(Status.ONLINE, roster.snapshot()));
             while (!recent.isEmpty() && now - recent.getFirst().time() > 2_000_000_000L)
               recent.removeFirst();
             if (now - lastPing > 15_000_000_000L) {
@@ -237,7 +232,7 @@ final class Remote {
                 if (snapshot != null) {
                   roster.event("auth", snapshot);
                   for (Update u : recent) roster.event(u.type(), u.payload());
-                  publish(new View(Status.ONLINE, roster.snapshot(), groupEvents));
+                  publish(new View(Status.ONLINE, roster.snapshot()));
                 }
                 if ((snapshot == null || roster.snapshot().people().isEmpty()) && retries > 0) {
                   retries--;
@@ -249,7 +244,6 @@ final class Remote {
             try {
               JsonObject event = JsonParser.parseString(msg).getAsJsonObject();
               String type = str(event, "type");
-              if (type.equals("groupInfo")) groupEvents++;
               JsonObject p = obj(event, "payload");
               if (!p.has("connectionId") && event.has("connectionId"))
                 p.add("connectionId", event.get("connectionId"));
@@ -299,10 +293,8 @@ final class Remote {
                 }
               }
               Channel next = roster.snapshot();
-              if (current.status() != Status.ONLINE
-                  || !current.channel().equals(next)
-                  || current.groupEvents() != groupEvents)
-                publish(new View(Status.ONLINE, next, groupEvents));
+              if (current.status() != Status.ONLINE || !current.channel().equals(next))
+                publish(new View(Status.ONLINE, next));
             } catch (RuntimeException ignored) {
               // Do not log Remote Apps payloads or credentials.
             }

@@ -1,4 +1,4 @@
-# TS6 Voice Overlay
+# TeamSpeak 6
 
 **Fabio3323** · 1.0.0 · `tsvoice`
 
@@ -10,7 +10,7 @@ Wer spricht gerade im TeamSpeak? Sieh Namen, Ränge und Status direkt in Minecra
 
 ### Beschreibung
 
-„Ich bin am Portal!“ Ein grüner Ring zeigt dir sofort, wer das gerade gesagt hat. **TS6 Voice Overlay** blendet deinen aktuellen TeamSpeak-6-Channel in Minecraft ein. Du kannst im Spiel bleiben, während du siehst, wer mit dir im Channel ist und wer gerade spricht.
+„Ich bin am Portal!“ Ein grüner Ring zeigt dir direkt in Minecraft, wer das gerade gesagt hat. Dieses unabhängige Widget von Fabio3323 zeigt dir die Teilnehmer deines aktuellen TeamSpeak-6-Channels.
 
 ![Dein Channel im Spiel](de_de/01-channel.png)
 
@@ -26,7 +26,7 @@ Zieh das Widget an deine Lieblingsposition. Mit einem gemeinsamen Hintergrund bl
 
 ![Freie Sicht](de_de/02-floating.png)
 
-Im großen Channel kannst du Sprecher nach oben holen oder nur die zeigen, die gerade reden. Begrenze die Liste auf 1 bis 20 Personen, nutze kompakte Zeilen oder blende das Widget aus, wenn du allein bist.
+In großen Channels kannst du aktive Sprecher nach oben holen oder nur sie anzeigen. Abwesende und stummgeschaltete Teilnehmer kannst du getrennt ausblenden. Wer spricht, bleibt sichtbar. Begrenze die Liste auf 1 bis 20 Personen, nutze kompakte Zeilen oder blende das Widget aus, wenn du allein bist.
 
 **Für deinen Stream**
 
@@ -37,12 +37,12 @@ Der Streamer-Modus ersetzt Namen im Widget durch „Ich“ und nummerierte Perso
 **In drei Schritten starten**
 
 1. Aktiviere in der TeamSpeak-6-Desktop-App **Remote Apps**. Lass TeamSpeak und Minecraft auf demselben Rechner laufen.
-2. Aktiviere das Addon und bestätige in TeamSpeak die Anfrage von **TS6 Voice Overlay**.
+2. Aktiviere das Addon. Bestätige in TeamSpeak die Anfrage **TeamSpeak 6** mit dem Hinweis auf das Addon von Fabio3323 für den Laby Client.
 3. Betritt einen Sprachchannel und füge das Widget im Widget-Editor des Laby Client hinzu.
 
 Die Verbindung läuft lokal über Port 5899 oder deinen eingestellten Port. Du brauchst kein Server-Plugin. Das Addon speichert den Kopplungsschlüssel lokal und hat keinen Zugriff auf dein Mikrofon.
 
-Unabhängiges Community-Addon von Fabio3323.
+Dieses Community-Addon ist kein offizielles Produkt von TeamSpeak.
 
 ### Versionshinweise 1.0.0
 
@@ -56,7 +56,7 @@ See who’s talking in TeamSpeak 6 while you play Minecraft. Show names, ranks a
 
 ### Description
 
-“I’m at the portal!” A green ring tells you who said it. **TS6 Voice Overlay** shows your current TeamSpeak 6 channel in Minecraft, so you can follow the conversation without switching windows.
+“I’m at the portal!” A green ring shows you who said it, right in Minecraft. This independent widget by Fabio3323 displays the people in your current TeamSpeak 6 channel.
 
 ![Your channel in game](en_us/01-channel.png)
 
@@ -72,7 +72,7 @@ Drag the widget into place. A shared background keeps names readable against bri
 
 ![Floating names](en_us/02-floating.png)
 
-In a busy channel, put speakers first or show only people currently talking. Choose a limit of 1–20 members, use compact rows or hide the widget when you’re alone.
+In a busy channel, put speakers first or show only people currently talking. Hide muted and away members independently. Active speakers stay visible. Choose a limit of 1–20 members, use compact rows or hide the widget when you’re alone.
 
 **Streaming?**
 
@@ -83,12 +83,12 @@ Streamer mode replaces names in this widget with “Me” and numbered aliases. 
 **Get started**
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. Run TeamSpeak and Minecraft on the same computer.
-2. Enable the addon and approve the **TS6 Voice Overlay** request in TeamSpeak.
+2. Enable the addon and approve the **TeamSpeak 6** request identifying the Laby Client widget by Fabio3323.
 3. Join a voice channel and add the widget in the Laby Client widget editor.
 
 The addon connects locally on port 5899 by default. It stores a pairing key on your computer and does not access your microphone. No server plugin is required.
 
-An independent community addon by Fabio3323.
+This community addon is unaffiliated with TeamSpeak.
 
 ### Release notes 1.0.0
 

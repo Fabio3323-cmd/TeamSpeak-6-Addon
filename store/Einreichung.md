@@ -1,10 +1,10 @@
-# TS6 Voice Overlay einreichen
+# TeamSpeak 6 einreichen
 
 ## Daten für das Portal
 
 | Feld | Inhalt |
 | --- | --- |
-| Anzeigename | TS6 Voice Overlay |
+| Anzeigename | TeamSpeak 6 |
 | Autor | Fabio3323 |
 | Namespace | `tsvoice` |
 | Hauptklasse | `dev.voicepanel.core.VoiceAddon` |
@@ -24,7 +24,7 @@ Siehe [Prüfbericht](Richtliniencheck.md) für Nachweise und offene Punkte.
 
 ## 1. Mit dem normalen Client testen
 
-Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. Den Laby Client schließen und von TS6 Voice Overlay nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Auch Testversionen mit dem Namen TS6 Voice Panel vorher aus diesem Ordner nehmen. Die alte TS6-Version außerhalb des Addon-Ordners aufheben. Im normalen Launcher starten und die folgenden Punkte prüfen.
+Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) vor dem Einreichen mit der neuen Version durchführen. Den Laby Client schließen und von TeamSpeak 6 nur die neue Release-JAR in `%APPDATA%\.minecraft\labymod-neo\addons` belassen. Andere Addons unverändert lassen. Auch Testversionen mit demselben Namespace vorher aus diesem Ordner nehmen. Den bisherigen Build außerhalb des Addon-Ordners sichern. Im normalen Launcher starten und die folgenden Punkte prüfen.
 
 - [ ] In der Addon-Liste steht Version 1.0.0. Das Widget lässt sich bewegen und skalieren.
 - [ ] Remote Apps verbindet sich. Channelwechsel, zwei gleichzeitige Sprecher, Mikrofon aus, Ton aus und AFK verändern die passenden Zeilen.
@@ -38,7 +38,7 @@ Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) v
 
 ## 2. Quellcode und Build bereitstellen
 
-Den [Quellcode](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay) mindestens bis zum Ende der Prüfung öffentlich halten. Den [Actions-Lauf](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml) des eingereichten Commits öffnen, das Artefakt „Artifacts“ herunterladen und die enthaltene Datei `TS6-Voice-Overlay-release.jar` im normalen Client prüfen.
+Den [Quellcode](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay) mindestens bis zum Ende der Prüfung öffentlich halten. Den [Actions-Lauf](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml) des eingereichten Commits öffnen, das Artefakt „Artifacts“ herunterladen und die enthaltene Datei `TeamSpeak-6-release.jar` im normalen Client prüfen.
 
 Vor dem Einreichen den [offiziellen Workflow](https://github.com/LabyMod/addon-template/blob/master/.github/workflows/build.yml) und die [Veröffentlichungsanleitung](https://dev.labymod.net/pages/addon/publishing/publish/) erneut abgleichen.
 

@@ -1,4 +1,4 @@
-“I’m at the portal!” A green ring tells you who said it. **TS6 Voice Overlay** shows your current TeamSpeak 6 channel in Minecraft, so you can follow the conversation without switching windows.
+“I’m at the portal!” A green ring shows you who said it, right in Minecraft. This independent widget by Fabio3323 displays the people in your current TeamSpeak 6 channel.
 
 **Your channel at a glance**
 
@@ -10,7 +10,7 @@
 
 Drag the widget into place. A shared background keeps names readable against bright skies. For floating names, turn off both **Panel background** and **Individual name backgrounds**.
 
-In a busy channel, put speakers first or show only people currently talking. Choose a limit of 1–20 members, use compact rows or hide the widget when you’re alone.
+In a busy channel, put speakers first or show only people currently talking. Hide muted and away members independently. Active speakers stay visible. Choose a limit of 1–20 members, use compact rows or hide the widget when you’re alone.
 
 **Streaming?**
 
@@ -19,9 +19,9 @@ Streamer mode replaces names in this widget with “Me” and numbered aliases. 
 **Get started**
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. Run TeamSpeak and Minecraft on the same computer.
-2. Enable the addon and approve the **TS6 Voice Overlay** request in TeamSpeak.
+2. Enable the addon and approve the **TeamSpeak 6** request identifying the Laby Client widget by Fabio3323.
 3. Join a voice channel and add the widget in the Laby Client widget editor.
 
 The addon connects locally on port 5899 by default. It stores a pairing key on your computer and does not access your microphone. No server plugin is required.
 
-An independent community addon by Fabio3323.
+This community addon is unaffiliated with TeamSpeak.

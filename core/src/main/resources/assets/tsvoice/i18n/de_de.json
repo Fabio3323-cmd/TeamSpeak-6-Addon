@@ -2,7 +2,7 @@
   "tsvoice": {
     "hudWidget": {
       "tsvoice": {
-        "name": "TS6 Voice Overlay",
+        "name": "TeamSpeak 6",
         "description": "Zeigt dir, wer in deinem TeamSpeak-6-Channel spricht."
       }
     },
@@ -15,10 +15,16 @@
           "name": "Teilnehmer"
         },
         "privacy": {
-          "name": "Privatsphäre und Ränge"
+          "name": "Privatsphäre"
         },
         "connection": {
           "name": "Verbindung"
+        },
+        "ranks": {
+          "name": "Ränge"
+        },
+        "advanced": {
+          "name": "Erweiterte Rangoptionen"
         }
       },
       "enabled": {
@@ -39,7 +45,7 @@
       },
       "panelBackground": {
         "name": "Gemeinsamer Hintergrund",
-        "description": "Aus zeigt freistehende Namen wie in einem Sprach-Overlay."
+        "description": "Eine gemeinsame Fläche für alle Teilnehmer. Schalte sie für frei schwebende Namen aus."
       },
       "nameBackground": {
         "name": "Einzelne Namensflächen",
@@ -71,7 +77,7 @@
         "name": "Ohne Channel ausblenden"
       },
       "limit": {
-        "name": "Maximale Zeilenzahl",
+        "name": "Maximale Personenzahl",
         "description": "Weitere Personen erscheinen als Zahl unter der Liste."
       },
       "streamer": {
@@ -80,15 +86,11 @@
       },
       "showGroups": {
         "name": "Ränge anzeigen",
-        "description": "Übernimmt Gruppenlisten direkt von TeamSpeak. Bei fehlenden Namen mit laufendem Addon neu mit dem TS-Server verbinden."
+        "description": "Zeigt sichtbare Ränge automatisch. War TeamSpeak vor dem Spiel verbunden, tritt dem Server einmal neu bei."
       },
       "rememberGroups": {
         "name": "Rangnamen lokal merken",
-        "description": "Speichert API-Gruppennamen und IDs pro Server für bis zu 7 Tage zur Wiederverwendung. Keine Spielernamen. Ausschalten stoppt die Nutzung."
-      },
-      "rankSource": {
-        "name": "Rangdiagnose anzeigen",
-        "description": "API und Cache zählen sichtbare Rangnamen dieses Servers. E zählt Gruppenlisten aller Server seit der Verbindung. Win zeigt den Fensterabgleich an."
+        "description": "Speichert nur Gruppendaten pro Server für bis zu sieben Tage. So erscheinen Ränge auch beim nächsten Spielstart. Keine Spielernamen."
       },
       "autoGroups": {
         "name": "Fehlende Ränge im TS-Fenster lesen (Windows)",
@@ -96,19 +98,23 @@
       },
       "groupMap": {
         "name": "Optionale Gruppennamen",
-        "description": "Ersatz für fehlende Rangtexte. Beispiel 7=Admin,12=Support."
+        "description": "Nur bei fehlender Gruppenliste. Standardmäßig leer. Gib bei Bedarf ID=Name ein und trenne mehrere Einträge mit Kommas."
       },
       "homeOnly": {
         "name": "Ersatznamen auf ersten Server beschränken",
         "description": "Verwendet eigene Zuordnungen nur auf dem ersten aktiven Server dieser Remote-Apps-Verbindung."
       },
       "showIds": {
-        "name": "Gruppen-IDs statt Rängen",
-        "description": "Hilft bei der Einrichtung eigener Gruppennamen."
+        "name": "Gruppen-IDs im Widget-Editor",
+        "description": "Zeigt dort die Servergruppen-IDs zur Einrichtung eigener Namen. Im Spiel bleiben die Rangnamen sichtbar."
       },
       "port": {
         "name": "Remote-Apps-Port",
         "description": "Standard 5899. Zulässig sind 1024 bis 65535. Nach einer Änderung das Addon aus- und einschalten."
+      },
+      "hideMuted": {
+        "name": "Stummgeschaltete ausblenden",
+        "description": "Blendet Personen mit stummem Mikrofon, ausgeschaltetem Ton oder lokaler Stummschaltung aus. Aktive Sprecher bleiben sichtbar."
       }
     },
     "hud": {
@@ -119,12 +125,12 @@
       "preview": "Vorschau",
       "silent": "Niemand spricht",
       "empty": "Keine sichtbaren Personen",
-      "rank": "Für Ränge TS-Channel öffnen",
+      "rank": "Für Ränge TS-Server neu betreten",
       "more": "+ %s weitere",
       "count": "%s im Channel",
       "alias": "Person %s",
       "self": "Ich",
-      "pairing": "Zeigt Teilnehmer und Sprachstatus im HUD des Laby Client.",
+      "pairing": "Unabhängiges HUD-Addon von Fabio3323 für den Laby Client. Zeigt Channel, Ränge und Sprachstatus.",
       "invalid": "Ungültiger Remote-Apps-Port"
     }
   }

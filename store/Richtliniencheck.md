@@ -1,6 +1,6 @@
-# TS6 Voice Overlay 1.0.0 · Prüfung vom 15. Dezember 2026, Praxistest vom 16. Dezember 2026
+# TeamSpeak 6 1.0.0 · Prüfung vom 20. Dezember 2026
 
-**Ergebnis** · Die lokale Prüfung hat keinen eindeutigen Verstoß gegen die veröffentlichten Addon-Richtlinien ergeben. Vor der Einreichung das Artefakt des zugehörigen GitHub-Laufs im normalen Client prüfen. Die Freigabe durch Laby steht aus.
+**Ergebnis** · Die lokale Prüfung hat keinen eindeutigen Verstoß gegen die veröffentlichten Addon-Richtlinien ergeben. Vor der Einreichung das Artefakt des zugehörigen GitHub-Laufs im normalen Client prüfen. Die Verfügbarkeit des Namens „TeamSpeak 6“ und die Freigabe durch Laby sind offen. Die Beschreibung kennzeichnet das Projekt als unabhängiges Community-Addon.
 
 | Punkt der [Laby-Richtlinien](https://dev.labymod.net/pages/addon/publishing/guidelines/) | Befund | Noch zu prüfen |
 | --- | --- | --- |
@@ -14,9 +14,9 @@
 
 ## Prüfumfang
 
-- Im Laby Client unter Windows wurde die automatische Rangzuordnung mit sechs Teilnehmern nach erneutem Beitritt zum TS-Server bestätigt. Der Windows-Fensterabgleich war ausgeschaltet. Ein separater Ladetest hat die Rangzuordnung aus dem lokalen Speicher bestätigt. Linux und macOS wurden nicht im Spiel getestet.
+- In der vorherigen Testversion wurde am 16. Dezember 2026 im Laby Client unter Windows die automatische Rangzuordnung mit sechs Teilnehmern nach erneutem Beitritt zum TS-Server bestätigt. Der Windows-Fensterabgleich war ausgeschaltet. Ein separater Ladetest hat die Rangzuordnung aus dem lokalen Speicher bestätigt. Linux und macOS wurden nicht im Spiel getestet.
 
-- Lokaler Gradle-Build und `createReleaseJar` erfolgreich. 31 JUnit-Tests mit synthetischen Daten bestanden. Die Fälle decken auch Gruppenwechsel, gleichnamige Channels, mehrdeutige Namen und das Ablaufen einzelner Rangtexte ab. Keine Aussage über die Leistung bei realen Sprachereignissen.
+- Lokaler Gradle-Build und `createReleaseJar` erfolgreich. 34 JUnit-Tests mit synthetischen Daten bestanden. Die Fälle decken auch Stummschaltungen, das Leeren eigener Rangnamen, Gruppenwechsel, gleichnamige Channels, mehrdeutige Namen und das Ablaufen einzelner Rangtexte ab. Keine Aussage über die Leistung bei realen Sprachereignissen.
 - Der Entwicklungsclient für Minecraft 1.21.11 hat vor der Umbenennung in einer separaten Testkopie das Addon initialisiert und die Ressourcen geladen. Es wurde keine echte Kopplung in dieser Testkopie durchgeführt. Die Kopie mit Beispieldaten ist weder Teil der Release-JAR noch des Quellpakets.
 - Der Build meldet Hinweise zu Gradle-Funktionen, nativem Zugriff der Build-Werkzeuge und Java-17-Annotationsprozessoren. Diese stellen keine fehlgeschlagenen Tests dar.
 - Die Release-Metadaten enthalten `file_system`, `external_servers_access` und `external_servers_get`. Die Gründe stehen in [PRIVACY.md](../PRIVACY.md).

@@ -1,21 +1,21 @@
-# TS6 Voice Overlay
+# TeamSpeak 6
 
 [Laby Client](https://dev.labymod.net/pages/addon/) · TeamSpeak 6 · Version 1.0.0 · Fabio3323
 
 See who is speaking in your TeamSpeak channel while playing Minecraft. The widget shows a green speaker ring, individual microphone, sound, local mute, away and recording indicators, plus optional channel and member counts.
 
-![TS6 Voice Overlay preview with sample names](store/en_us/01-channel.png)
+![TeamSpeak 6 preview with sample names](store/en_us/01-channel.png)
 
 [![LabyAddon Build](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml/badge.svg)](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml)
 
 ## Quick start
 
 1. Enable **Remote Apps** in the TeamSpeak 6 desktop client. The default local port is `5899`.
-2. Install the release JAR in the Laby Client addons folder. Remove any older test build of TS6 Voice Panel from that folder first. Both names use the same widget ID and settings. Restart the client.
-3. Accept the **TS6 Voice Overlay** pairing request in TeamSpeak.
-4. Join a voice channel. Add **TS6 Voice Overlay** in the Laby Client widget editor and drag it into position.
+2. Install the release JAR in the Laby Client addons folder. Keep only one copy of this addon in the folder. Earlier test versions share the same widget ID and settings. Restart the client.
+3. Accept the **TeamSpeak 6** pairing request identifying the Laby Client addon by Fabio3323.
+4. Join a voice channel. Add **TeamSpeak 6** in the Laby Client widget editor and drag it into position.
 
-On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The overlay uses the local desktop client and needs no server plugin. An independent community project by Fabio3323.
+On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The overlay uses the local desktop client and needs no server plugin. An independent community project by Fabio3323, unaffiliated with TeamSpeak.
 
 ## Choose a layout
 
@@ -24,8 +24,8 @@ On Windows the addons folder is `%APPDATA%\.minecraft\labymod-neo\addons`. The o
 - **Speakers first** prioritizes voices. If the member limit is reached, active speakers take priority even with the switch off.
 - **Streamer mode** hides the channel title and ranks, pauses the Windows label reader and uses numbered aliases. The optional count includes hidden members. It only changes this HUD.
 - **Show ranks** uses server and channel group lists when TeamSpeak sends `groupInfo`. Reconnect to the voice server after pairing if TeamSpeak has already loaded the groups. Delivery depends on the client. Default groups and groups without visible rank text are skipped. The optional **Remember ranks locally** setting reuses received lists for up to seven days per server. See [data and permissions](PRIVACY.md).
-- **Show rank diagnostics** reports live and cached group name counts for the active server. E counts incoming group events across the whole Remote Apps connection. Win indicates that the optional Windows reader has matched the channel tree.
-- **Read missing ranks from the TS window (Windows)** is an optional fallback for visible labels. Open the channel tree in TeamSpeak. Custom labels are also available. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
+- **Hide muted members** hides people with muted microphones, audio turned off or a local mute. Active speakers stay visible. The member count always includes everyone in the channel.
+- **Read missing ranks from the TS window (Windows)** is an optional fallback for visible labels. Open the channel tree in TeamSpeak. Custom labels are empty by default and apply only while the API lists are incomplete. Group IDs can be shown in the widget editor. The first-server option limits custom labels to the first identifiable active server of the local connection. Reconnecting can change this server.
 
 ## Connection help
 
@@ -40,7 +40,7 @@ Built from the [official template](https://github.com/LabyMod/addon-template/tre
 ./gradlew createReleaseJar
 ```
 
-On Windows use `gradlew.bat`. The release artifact is `build/libs/TS6-Voice-Overlay-release.jar`. The Java sources and JUnit tests live in `core/src`. The tests use synthetic channel data. There is no dependency on a running TeamSpeak client for building or testing.
+On Windows use `gradlew.bat`. The release artifact is `build/libs/TeamSpeak-6-release.jar`. The Java sources and JUnit tests live in `core/src`. The tests use synthetic channel data. There is no dependency on a running TeamSpeak client for building or testing.
 
 The addon uses the version-independent Laby API. The Minecraft compatibility marker is `*`. A successful build alone does not establish runtime support on every game version.
 

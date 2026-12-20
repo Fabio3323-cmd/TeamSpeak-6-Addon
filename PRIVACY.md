@@ -1,6 +1,6 @@
 # Data and permissions
 
-TS6 Voice Overlay 1.0.0 by Fabio3323
+TeamSpeak 6 1.0.0 by Fabio3323
 
 ## Local connection
 
@@ -19,7 +19,7 @@ Disable the addon to stop its connection. To remove an authorization, revoke the
 
 ## Group lists and optional local cache
 
-The addon reads group names sent via Remote Apps and matches them to server and channel group IDs. The optional diagnostics show name counts for the active server and an event count across the current local connection. Streamer mode hides ranks and diagnostics.
+The addon reads group names sent via Remote Apps and matches them to server and channel group IDs. The optional server group ID display is limited to the widget editor. Streamer mode hides both ranks and IDs.
 
 **Remember ranks locally** is off by default. When enabled it stores group IDs, names and timestamps in JSON files next to the pairing key, inside `ranks-<port>`. Each filename is a SHA-256 hash of a server identifier. The cache includes no player records or window text. Group names can themselves contain private information. The files are local and unencrypted.
 
@@ -27,7 +27,7 @@ The addon reuses each list for up to seven days. It checks for expired files whe
 
 ## Optional Windows ranks
 
-The Windows reader uses JNA and Microsoft UI Automation to read list-item labels from the TeamSpeak window and match visible prefix or suffix text to current channel members. It runs on a separate thread, never types, clicks or takes screenshots, and keeps matches in memory. Minimized windows, hidden ranks, unverified processes and UI changes can prevent a match. Remote Apps group IDs alone cannot supply every rank name.
+When group lists are missing, the optional Windows reader uses JNA and Microsoft UI Automation to read list-item labels from the TeamSpeak window and match visible prefix or suffix text to current channel members. It runs on a separate thread, never types, clicks or takes screenshots, and keeps matches in memory. Minimized windows, hidden ranks, unverified processes and UI changes can prevent a match. Remote Apps group IDs alone cannot supply every rank name.
 
 The addon associates labels with a server, channel ID, session alias, nickname and group IDs. A missing label expires individually after about 90 seconds. Duplicate nicknames in the same channel are skipped. No labels are shared between users or written to disk by the reader.
 
