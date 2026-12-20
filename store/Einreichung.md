@@ -38,7 +38,7 @@ Den [Produktionstest](https://dev.labymod.net/pages/addon/publishing/testing/) v
 
 ## 2. Quellcode und Build bereitstellen
 
-Den [Quellcode](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay) mindestens bis zum Ende der Prüfung öffentlich halten. Den [Actions-Lauf](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml) des eingereichten Commits öffnen, das Artefakt „Artifacts“ herunterladen und die enthaltene Datei `TeamSpeak-6-release.jar` im normalen Client prüfen.
+Den [Quellcode](https://github.com/Fabio3323-cmd/TeamSpeak-6-Addon) mindestens bis zum Ende der Prüfung öffentlich halten. Den [Actions-Lauf](https://github.com/Fabio3323-cmd/TeamSpeak-6-Addon/actions/workflows/build.yml) des eingereichten Commits öffnen, das Artefakt „Artifacts“ herunterladen und die enthaltene Datei `TeamSpeak-6-release.jar` im normalen Client prüfen.
 
 Vor dem Einreichen den [offiziellen Workflow](https://github.com/LabyMod/addon-template/blob/master/.github/workflows/build.yml) und die [Veröffentlichungsanleitung](https://dev.labymod.net/pages/addon/publishing/publish/) erneut abgleichen.
 

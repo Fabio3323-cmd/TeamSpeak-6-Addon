@@ -6,7 +6,7 @@ See who is speaking in your TeamSpeak channel while playing Minecraft. The widge
 
 ![TeamSpeak 6 preview with sample names](store/en_us/01-channel.png)
 
-[![LabyAddon Build](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml/badge.svg)](https://github.com/Fabio3323-cmd/TS6-Voice-Overlay/actions/workflows/build.yml)
+[![LabyAddon Build](https://github.com/Fabio3323-cmd/TeamSpeak-6-Addon/actions/workflows/build.yml/badge.svg)](https://github.com/Fabio3323-cmd/TeamSpeak-6-Addon/actions/workflows/build.yml)
 
 ## Quick start
 
