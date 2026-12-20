@@ -1,3 +1,5 @@
+import net.labymod.labygradle.common.internal.labymod.addon.model.AddonPermission
+
 plugins {
     id("net.labymod.labygradle")
     id("net.labymod.labygradle.addon")
@@ -29,6 +31,11 @@ labyMod {
         description = "Independent Laby Client widget by Fabio3323. See who is talking in your TeamSpeak 6 channel, with ranks, mute and away icons."
         minecraftVersion = "*"
         version = rootProject.version.toString()
+        permission(
+            AddonPermission.FILE_SYSTEM,
+            AddonPermission.EXTERNAL_SERVERS_ACCESS,
+            AddonPermission.EXTERNAL_SERVERS_GET
+        )
     }
 }
 
