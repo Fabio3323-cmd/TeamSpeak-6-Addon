@@ -10,3 +10,4 @@ First public release of TeamSpeak 6 for Laby Client.
 - Hide names, ranks and the channel title in streamer mode.
 - Read visible rank names on server join. Optionally remember them locally per server for seven days or enable a Windows window reader as a fallback. Refresh channel membership after reconnecting.
 - Use English or German settings and HUD messages.
+- Automatically move the pairing key and optional rank cache from test builds to `TeamSpeak6Addon` when each port is used.

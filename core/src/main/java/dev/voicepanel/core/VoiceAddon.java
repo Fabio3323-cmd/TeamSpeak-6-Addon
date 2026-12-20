@@ -39,11 +39,7 @@ public final class VoiceAddon extends LabyAddon<VoiceConfig> {
     String local = System.getenv("LOCALAPPDATA");
     Path base =
         local != null ? Path.of(local) : Path.of(System.getProperty("user.home"), ".config");
-    remote =
-        new Remote(
-            port,
-            base.resolve("TS6VoicePanel").resolve("remote-" + port + ".key"),
-            I18n.translate("tsvoice.hud.pairing"));
+    remote = new Remote(new LocalStorage(base, port), I18n.translate("tsvoice.hud.pairing"));
     updateCache();
     remote.start();
   }

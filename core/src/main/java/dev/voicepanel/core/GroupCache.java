@@ -18,11 +18,15 @@ final class GroupCache {
     this.folder = folder;
   }
 
+  static boolean isCacheFile(Path path) {
+    return path.getFileName().toString().matches("[0-9a-f]{64}\\.json");
+  }
+
   void prune(long now) {
     if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)) return;
     try (var files = Files.newDirectoryStream(folder, "*.json")) {
       for (Path path : files) {
-        if (path.getFileName().toString().matches("[0-9a-f]{64}\\.json")
+        if (isCacheFile(path)
             && Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
             && now - Files.getLastModifiedTime(path, LinkOption.NOFOLLOW_LINKS).toMillis()
                 >= GroupDirectory.TTL) Files.deleteIfExists(path);

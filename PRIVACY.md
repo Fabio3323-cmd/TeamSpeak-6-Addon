@@ -12,8 +12,14 @@ TeamSpeak can supply a snapshot of more than one server and channel. The addon k
 
 Laby Client saves display preferences and any custom group labels in the addon configuration. The pairing credential is a separate local text file. It is not encrypted by the addon. Do not share it or include it in support archives.
 
-- Windows — `%LOCALAPPDATA%\TS6VoicePanel\remote-<port>.key`
-- Without LOCALAPPDATA — `~/.config/TS6VoicePanel/remote-<port>.key`
+- Windows — `%LOCALAPPDATA%\TeamSpeak6Addon\remote-<port>.key`
+- Without LOCALAPPDATA — `~/.config/TeamSpeak6Addon/remote-<port>.key`
+
+### Upgrading from a test build
+
+On activation, the addon moves the selected port's pairing key from the former `TS6VoicePanel` folder next to `TeamSpeak6Addon`. It moves matching rank files only when **Remember ranks locally** is enabled. Moving files preserves their original expiry. Each port is handled when used. Unrelated files stay in place and empty legacy folders are removed.
+
+Existing destination files take priority. A conflicting old key stays in the former folder. An empty `remote-<port>.migrated` marker prevents reimporting it after revocation. Files that cannot be moved are left in place for a later attempt. When removing all local data, check both folders for remaining files.
 
 Disable the addon to stop its connection. To remove an authorization, revoke the app in TeamSpeak and delete its local key with the game closed. Changing ports creates a separate pairing. The addon does not write channel histories, chat messages or roster logs.
 

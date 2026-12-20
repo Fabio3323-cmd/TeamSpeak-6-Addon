@@ -27,21 +27,33 @@ final class Remote {
   record View(Status status, Channel channel) {}
 
   static final View OFF = new View(Status.OFFLINE, Channel.EMPTY);
+  private final LocalStorage storage;
   private final Path keyFile;
   private final int port;
   private final String description;
-  private final GroupCache cache;
+  private GroupCache cache;
   private volatile boolean remember;
   private volatile View current = OFF;
   private Thread worker;
 
   private record Update(long time, String type, JsonObject payload) {}
 
-  Remote(int port, Path keyFile, String description) {
-    this.port = port;
-    this.keyFile = keyFile;
-    this.cache = new GroupCache(keyFile.resolveSibling("ranks-" + port));
+  Remote(LocalStorage storage, String description) {
+    this.storage = storage;
+    this.port = storage.port();
+    this.keyFile = storage.keyFile();
     this.description = description;
+  }
+
+  // Called on the worker before authentication and when the setting changes at runtime.
+  GroupCache activeCache() {
+    if (!remember) {
+      cache = null;
+    } else if (cache == null && storage.usable()) {
+      storage.migrateRanks();
+      cache = new GroupCache(storage.ranks());
+    }
+    return cache;
   }
 
   void remember(boolean enabled) {
@@ -79,6 +91,7 @@ final class Remote {
    */
   private String loadKey() {
     try {
+      if (!storage.usable()) return "";
       if (Files.isRegularFile(keyFile, java.nio.file.LinkOption.NOFOLLOW_LINKS)
           && Files.size(keyFile) < 4096) return Files.readString(keyFile).strip();
     } catch (IOException | SecurityException ignored) {
@@ -88,6 +101,7 @@ final class Remote {
 
   private void saveKey(String key) {
     try {
+      if (!storage.usable()) return;
       Files.createDirectories(keyFile.getParent());
       if (Files.isSymbolicLink(keyFile)) return;
       if (key.isEmpty()) {
@@ -178,6 +192,8 @@ final class Remote {
   }
 
   private void run() {
+    storage.migrateKey();
+    activeCache();
     String key = loadKey();
     URI uri = URI.create("ws://127.0.0.1:" + port + "/");
     HttpClient http =
@@ -208,7 +224,7 @@ final class Remote {
             String msg = inbox.messages.poll(request == null ? 250 : 40, TimeUnit.MILLISECONDS);
             long now = System.nanoTime();
             if (!running() || (inbox.closed && msg == null)) break;
-            if (roster.useCache(remember ? cache : null) && accepted)
+            if (roster.useCache(activeCache()) && accepted)
               publish(new View(Status.ONLINE, roster.snapshot()));
             while (!recent.isEmpty() && now - recent.getFirst().time() > 2_000_000_000L)
               recent.removeFirst();
