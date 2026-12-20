@@ -33,7 +33,7 @@ If no list appears, turn off **Hide when disconnected**, **Hide when alone** and
 
 ## Development
 
-Built from the [official template](https://github.com/LabyMod/addon-template/tree/705093352751878326c0a0e663828842b9007f6b) using LabyGradle 0.11.0. Use a JDK 25 installation to build the full template. The addon targets Java 21.
+This project uses the [official template](https://github.com/LabyMod/addon-template/tree/705093352751878326c0a0e663828842b9007f6b) with LabyGradle 0.12.3. Build with JDK 25. The addon targets Java 21.
 
 ```sh
 ./gradlew build
